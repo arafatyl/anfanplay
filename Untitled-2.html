@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANFAN PLAYLIST • Top 100 Songs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1E6BFF',
+            deepBlue: '#0B2A6F',
+            neonBlue: '#3AA0FF',
+            darkBlack: '#070A0F',
+            softBlack: '#0E1420',
+            mutedWhite: '#D7E3FF'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    
+    body {
+      background: linear-gradient(135deg, #070A0F 0%, #0B2A6F 40%, #1E6BFF 70%, #0B2A6F 100%);
+      background-size: 400% 400%;
+      animation: gradientFlow 20s ease infinite;
+      min-height: 100vh;
+    }
+    
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .glass {
+      background: rgba(11, 42, 111, 0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(30, 107, 255, 0.2);
+    }
+    
+    .glass-dark {
+      background: rgba(7, 10, 15, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(30, 107, 255, 0.15);
+    }
+    
+    .neon-glow {
+      box-shadow: 0 0 30px rgba(30, 107, 255, 0.5), 0 0 60px rgba(30, 107, 255, 0.3);
+    }
+    
+    .neon-text {
+      text-shadow: 0 0 10px rgba(30, 107, 255, 0.8), 0 0 20px rgba(30, 107, 255, 0.5);
+    }
+    
+    .song-card {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .song-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 30px 60px -15px rgba(30, 107, 255, 0.5);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #1E6BFF, #3AA0FF);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 40px rgba(30, 107, 255, 0.5);
+    }
+    
+    .rank-badge {
+      background: linear-gradient(135deg, #1E6BFF, #0B2A6F);
+    }
+    
+    .progress-bar {
+      background: linear-gradient(90deg, #1E6BFF, #3AA0FF);
+    }
+    
+    .scrollbar-custom::-webkit-scrollbar { width: 8px; }
+    .scrollbar-custom::-webkit-scrollbar-track { background: #0E1420; }
+    .scrollbar-custom::-webkit-scrollbar-thumb { background: #1E6BFF; border-radius: 4px; }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-fadeInUp { animation: fadeInUp 0.6s ease forwards; }
+    
+    @keyframes pulse-blue {
+      0%, 100% { box-shadow: 0 0 20px rgba(30, 107, 255, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(30, 107, 255, 0.8); }
+    }
+    
+    .pulse-animation { animation: pulse-blue 2s infinite; }
+    
+    .volume-slider {
+      -webkit-appearance: none;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #1E6BFF, #3AA0FF);
+    }
+    
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: white;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(30, 107, 255, 0.8);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="text-white overflow-x-hidden">
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="glass-dark sticky top-0 z-50 border-b border-primary/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <!-- Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="showPage('home')">
+          <div class="w-12 h-12 bg-gradient-to-br from-primary to-neonBlue rounded-2xl flex items-center justify-center neon-glow">
+            <span class="text-2xl">🎵</span>
+          </div>
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+              ANFAN <span class="text-neonBlue neon-text">PLAYLIST</span>
+            </h1>
+            <p class="text-xs text-mutedWhite -mt-1">Top 100 Vibes</p>
+          </div>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="relative w-full sm:w-96">
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="🔍 Search songs, artists..." 
+            class="w-full bg-softBlack/80 border border-primary/30 rounded-full px-6 py-3 text-white placeholder-mutedWhite/50 focus:outline-none focus:border-neonBlue focus:ring-2 focus:ring-neonBlue/30 transition-all"
+          >
+          <button onclick="searchYouTube()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary hover:bg-neonBlue px-4 py-1.5 rounded-full text-sm font-medium transition-all">
+            Search
+          </button>
+        </div>
+        
+        <!-- Nav Links -->
+        <div class="flex items-center gap-2 sm:gap-4">
+          <button onclick="showPage('home')" class="nav-link px-3 py-2 rounded-xl hover:bg-primary/20 text-sm font-medium transition-all">🏠 Home</button>
+          <button onclick="showPage('top100')" class="nav-link px-3 py-2 rounded-xl hover:bg-primary/20 text-sm font-medium transition-all">🔥 Top 100</button>
+          <button onclick="showPage('favorites')" class="nav-link px-3 py-2 rounded-xl hover:bg-primary/20 text-sm font-medium transition-all">❤️ Favorites</button>
+          <button onclick="showPage('search')" class="nav-link px-3 py-2 rounded-xl hover:bg-primary/20 text-sm font-medium transition-all">🔎 Search</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 pb-40">
+    
+    <!-- HOME PAGE -->
+    <section id="page-home" class="page">
+      <!-- Hero -->
+      <div class="text-center mb-16 animate-fadeInUp">
+        <h2 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight">
+          Top 100 Songs<br>
+          <span class="text-neonBlue neon-text">Listen Instantly</span>
+        </h2>
+        <p class="text-lg sm:text-xl text-mutedWhite max-w-2xl mx-auto mb-10">
+          All tracks stream from YouTube right inside ANFAN PLAYLIST. No ads, no redirects, just pure music.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <button onclick="playAllSongs()" class="btn-primary px-10 py-4 rounded-2xl font-semibold text-lg flex items-center justify-center gap-2">
+            ▶️ Play Top Hits
+          </button>
+          <button onclick="showPage('top100')" class="bg-softBlack hover:bg-deepBlue border border-primary/30 px-10 py-4 rounded-2xl font-semibold text-lg transition-all">
+            📋 Browse All Songs
+          </button>
+        </div>
+      </div>
+      
+      <!-- Country Selector -->
+      <div class="flex justify-center mb-8">
+        <div class="glass rounded-2xl p-2 flex gap-2">
+          <button onclick="setCountry('global')" id="btn-global" class="country-btn bg-primary px-6 py-2 rounded-xl font-medium transition-all">🌍 Global</button>
+          <button onclick="setCountry('usa')" id="btn-usa" class="country-btn hover:bg-primary/30 px-6 py-2 rounded-xl font-medium transition-all">🇺🇸 USA</button>
+          <button onclick="setCountry('uk')" id="btn-uk" class="country-btn hover:bg-primary/30 px-6 py-2 rounded-xl font-medium transition-all">🇬🇧 UK</button>
+        </div>
+      </div>
+      
+      <!-- Top 10 Trending -->
+      <div class="mb-12">
+        <h3 class="text-3xl font-bold mb-8 flex items-center gap-3">
+          <span class="text-4xl">🔥</span> Top 10 Trending Today
+        </h3>
+        <div id="top10Grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+      
+      <!-- Genre Chips -->
+      <div class="mb-12">
+        <h3 class="text-2xl font-bold mb-6">Browse by Genre</h3>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="filterByGenre('all')" class="genre-chip bg-primary/20 hover:bg-primary px-5 py-2 rounded-full font-medium transition-all">All</button>
+          <button onclick="filterByGenre('Pop')" class="genre-chip bg-pink-500/20 hover:bg-pink-500 px-5 py-2 rounded-full font-medium transition-all">🎤 Pop</button>
+          <button onclick="filterByGenre('Hip-Hop')" class="genre-chip bg-yellow-500/20 hover:bg-yellow-500 px-5 py-2 rounded-full font-medium transition-all">🎧 Hip-Hop</button>
+          <button onclick="filterByGenre('Rock')" class="genre-chip bg-red-500/20 hover:bg-red-500 px-5 py-2 rounded-full font-medium transition-all">🎸 Rock</button>
+          <button onclick="filterByGenre('Indie')" class="genre-chip bg-purple-500/20 hover:bg-purple-500 px-5 py-2 rounded-full font-medium transition-all">🌙 Indie</button>
+          <button onclick="filterByGenre('Electronic')" class="genre-chip bg-cyan-500/20 hover:bg-cyan-500 px-5 py-2 rounded-full font-medium transition-all">⚡ Electronic</button>
+          <button onclick="filterByGenre('R&B')" class="genre-chip bg-orange-500/20 hover:bg-orange-500 px-5 py-2 rounded-full font-medium transition-all">💜 R&B</button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- TOP 100 PAGE -->
+    <section id="page-top100" class="page hidden">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <h2 class="text-4xl font-bold">🔥 Top 100 Songs</h2>
+        <div class="flex gap-3">
+          <select id="sortSelect" onchange="sortSongs()" class="bg-softBlack border border-primary/30 rounded-xl px-4 py-2 text-white">
+            <option value="rank">📊 By Rank</option>
+            <option value="title">🔤 Title A-Z</option>
+            <option value="artist">👤 Artist A-Z</option>
+            <option value="year">📅 Newest First</option>
+          </select>
+          <select id="moodFilter" onchange="filterByMood()" class="bg-softBlack border border-primary/30 rounded-xl px-4 py-2 text-white">
+            <option value="all">All Moods</option>
+            <option value="Chill">😌 Chill</option>
+            <option value="Happy">😊 Happy</option>
+            <option value="Party">🎉 Party</option>
+            <option value="Sad">😢 Sad</option>
+            <option value="Romantic">💕 Romantic</option>
+          </select>
+        </div>
+      </div>
+      <div id="top100Grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+    
+    <!-- FAVORITES PAGE -->
+    <section id="page-favorites" class="page hidden">
+      <h2 class="text-4xl font-bold mb-8">❤️ My Favorites</h2>
+      <div id="favoritesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated by JS -->
+      </div>
+      <div id="noFavorites" class="hidden text-center py-20">
+        <div class="text-6xl mb-4">💔</div>
+        <h3 class="text-2xl font-bold mb-2">No favorites yet</h3>
+        <p class="text-mutedWhite mb-6">Start adding songs you love!</p>
+        <button onclick="showPage('top100')" class="btn-primary px-8 py-3 rounded-xl font-medium">Browse Songs</button>
+      </div>
+    </section>
+    
+    <!-- SEARCH RESULTS PAGE -->
+    <section id="page-search" class="page hidden">
+      <h2 class="text-4xl font-bold mb-4">🔎 Search Results</h2>
+      <p id="searchQuery" class="text-mutedWhite mb-8"></p>
+      <div id="searchGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated by JS -->
+      </div>
+      <div id="searchLoading" class="hidden text-center py-20">
+        <div class="text-6xl mb-4 animate-bounce">🔍</div>
+        <p class="text-xl">Searching YouTube...</p>
+      </div>
+    </section>
+    
+    <!-- SONG DETAIL PAGE -->
+    <section id="page-song" class="page hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div>
+          <div id="songPlayerContainer" class="glass rounded-3xl overflow-hidden aspect-video">
+            <!-- YouTube Player -->
+          </div>
+        </div>
+        <div class="glass rounded-3xl p-8">
+          <div id="songDetail">
+            <!-- Song details populated by JS -->
+          </div>
+        </div>
+      </div>
+      <div class="mt-12">
+        <h3 class="text-2xl font-bold mb-6">Similar Songs</h3>
+        <div id="similarSongs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <!-- ========== STICKY PLAYER BAR ========== -->
+  <div id="playerBar" class="fixed bottom-0 left-0 right-0 glass-dark border-t border-primary/30 z-50 hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex items-center gap-4">
+        
+        <!-- Now Playing Info -->
+        <div class="flex items-center gap-4 flex-1 min-w-0">
+          <div id="playerThumb" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-cover bg-center flex-shrink-0 cursor-pointer" onclick="showCurrentSongPage()"></div>
+          <div class="min-w-0">
+            <div id="playerTitle" class="font-semibold truncate text-sm sm:text-base">No song playing</div>
+            <div id="playerArtist" class="text-mutedWhite text-xs sm:text-sm truncate"></div>
+          </div>
+          <button id="playerFavBtn" onclick="toggleCurrentFavorite()" class="text-2xl hover:scale-110 transition-transform flex-shrink-0">🤍</button>
+        </div>
+        
+        <!-- Controls -->
+        <div class="flex items-center gap-2 sm:gap-4">
+          <button onclick="prevSong()" class="text-2xl sm:text-3xl hover:text-neonBlue transition-colors">⏮️</button>
+          <button id="playPauseBtn" onclick="togglePlayPause()" class="w-12 h-12 sm:w-14 sm:h-14 bg-primary hover:bg-neonBlue rounded-full flex items-center justify-center text-2xl sm:text-3xl transition-all pulse-animation">▶️</button>
+          <button onclick="nextSong()" class="text-2xl sm:text-3xl hover:text-neonBlue transition-colors">⏭️</button>
+        </div>
+        
+        <!-- Volume & Queue -->
+        <div class="hidden sm:flex items-center gap-4 flex-1 justify-end">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🔊</span>
+            <input type="range" id="volumeSlider" min="0" max="100" value="80" class="volume-slider w-24" onchange="setVolume(this.value)">
+          </div>
+          <button onclick="toggleQueue()" class="glass px-4 py-2 rounded-xl hover:bg-primary/30 transition-all text-sm">
+            📋 Queue
+          </button>
+        </div>
+      </div>
+      
+      <!-- Progress Bar -->
+      <div class="mt-2">
+        <div class="flex items-center gap-2 text-xs text-mutedWhite">
+          <span id="currentTime">0:00</span>
+          <div class="flex-1 h-1.5 bg-softBlack rounded-full overflow-hidden cursor-pointer" onclick="seekTo(event)">
+            <div id="progressBar" class="progress-bar h-full w-0 transition-all"></div>
+          </div>
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== QUEUE PANEL ========== -->
+  <div id="queuePanel" class="fixed right-0 top-0 bottom-0 w-80 glass-dark border-l border-primary/30 z-50 transform translate-x-full transition-transform duration-300">
+    <div class="p-6 h-full flex flex-col">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-xl font-bold">📋 Up Next</h3>
+        <button onclick="toggleQueue()" class="text-2xl hover:text-neonBlue">✕</button>
+      </div>
+      <div id="queueList" class="flex-1 overflow-y-auto scrollbar-custom space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== LYRICS MODAL ========== -->
+  <div id="lyricsModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 hidden">
+    <div class="glass rounded-3xl max-w-2xl w-full max-h-[80vh] overflow-hidden">
+      <div class="p-6 border-b border-primary/30 flex justify-between items-center">
+        <h3 id="lyricsTitle" class="text-xl font-bold">Lyrics</h3>
+        <button onclick="closeLyrics()" class="text-2xl hover:text-neonBlue">✕</button>
+      </div>
+      <div id="lyricsContent" class="p-6 overflow-y-auto max-h-[60vh] scrollbar-custom">
+        <p class="text-mutedWhite text-center py-12">Lyrics not provided.<br>Enjoy the music! 🎵</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== HIDDEN YOUTUBE PLAYER ========== -->
+  <div id="youtube-player-container" class="fixed -bottom-full opacity-0 pointer-events-none">
+    <div id="ytPlayer"></div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="glass-dark border-t border-primary/20 py-8 mt-20">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <p class="text-mutedWhite text-sm mb-2">
+        🎵 Music is streamed via YouTube embeds. Content belongs to respective owners.
+      </p>
+      <p class="text-mutedWhite/50 text-xs">
+        ANFAN PLAYLIST does not own or host any songs. | 
+        <a href="#" class="hover:text-neonBlue">DMCA</a> | 
+        <a href="#" class="hover:text-neonBlue">Contact</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // ===== YOUTUBE API KEY =====
+    const YOUTUBE_API_KEY = 'AIzaSyDvVeQ82DVWsqTkYWraQXq8WDOgm-jKYzY';
+    
+    // ===== STATE =====
+    let allSongs = [];
+    let displayedSongs = [];
+    let queue = [];
+    let currentIndex = 0;
+    let favorites = JSON.parse(localStorage.getItem('anfanFavorites')) || [];
+    let currentCountry = 'global';
+    let player;
+    let isPlaying = false;
+    let currentSong = null;
+    
+    // ===== SONG DATABASE =====
+    const songsDatabase = {
+      global: [
+        { id: 1, rank: 1, title: "7 Years", artist: "Lukas Graham", youtubeVideoId: "LHCob76kigA", genre: "Pop", mood: "Chill", year: 2015 },
+        { id: 2, rank: 2, title: "I Wanna Be Yours", artist: "Arctic Monkeys", youtubeVideoId: "nyuo9-OjNNg", genre: "Indie", mood: "Romantic", year: 2013 },
+        { id: 3, rank: 3, title: "Summertime", artist: "DJ Jazzy Jeff & Fresh Prince", youtubeVideoId: "Kr0tTbTbmVA", genre: "Hip-Hop", mood: "Happy", year: 1991 },
+        { id: 4, rank: 4, title: "Blinding Lights", artist: "The Weeknd", youtubeVideoId: "4NRXx6U8ABQ", genre: "Pop", mood: "Party", year: 2020 },
+        { id: 5, rank: 5, title: "Shape of You", artist: "Ed Sheeran", youtubeVideoId: "JGwWNGJdvx8", genre: "Pop", mood: "Happy", year: 2017 },
+        { id: 6, rank: 6, title: "Someone You Loved", artist: "Lewis Capaldi", youtubeVideoId: "zABLecsR5UE", genre: "Pop", mood: "Sad", year: 2019 },
+        { id: 7, rank: 7, title: "Dance Monkey", artist: "Tones and I", youtubeVideoId: "q0hyYWKXF0Q", genre: "Pop", mood: "Happy", year: 2019 },
+        { id: 8, rank: 8, title: "Believer", artist: "Imagine Dragons", youtubeVideoId: "7wtfhZwyrcc", genre: "Rock", mood: "Party", year: 2017 },
+        { id: 9, rank: 9, title: "Closer", artist: "The Chainsmokers ft. Halsey", youtubeVideoId: "PT2_F-1esPk", genre: "Electronic", mood: "Romantic", year: 2016 },
+        { id: 10, rank: 10, title: "Perfect", artist: "Ed Sheeran", youtubeVideoId: "2Vv-BfVoq4g", genre: "Pop", mood: "Romantic", year: 2017 },
+        { id: 11, rank: 11, title: "Sunflower", artist: "Post Malone & Swae Lee", youtubeVideoId: "ApXoWvfEYVU", genre: "Hip-Hop", mood: "Chill", year: 2018 },
+        { id: 12, rank: 12, title: "Happier", artist: "Marshmello ft. Bastille", youtubeVideoId: "m7Bc3pLyij0", genre: "Electronic", mood: "Sad", year: 2018 },
+        { id: 13, rank: 13, title: "Rockstar", artist: "Post Malone ft. 21 Savage", youtubeVideoId: "UceaB4D0jpo", genre: "Hip-Hop", mood: "Party", year: 2017 },
+        { id: 14, rank: 14, title: "Señorita", artist: "Shawn Mendes & Camila Cabello", youtubeVideoId: "Pkh8UtuejGw", genre: "Pop", mood: "Romantic", year: 2019 },
+        { id: 15, rank: 15, title: "Old Town Road", artist: "Lil Nas X ft. Billy Ray Cyrus", youtubeVideoId: "w2Ov5jzm3j8", genre: "Hip-Hop", mood: "Happy", year: 2019 },
+        { id: 16, rank: 16, title: "bad guy", artist: "Billie Eilish", youtubeVideoId: "DyDfgMOUjCI", genre: "Pop", mood: "Party", year: 2019 },
+        { id: 17, rank: 17, title: "Thunder", artist: "Imagine Dragons", youtubeVideoId: "fKopy74weus", genre: "Rock", mood: "Happy", year: 2017 },
+        { id: 18, rank: 18, title: "Havana", artist: "Camila Cabello ft. Young Thug", youtubeVideoId: "BQ0mxQXmLsk", genre: "Pop", mood: "Party", year: 2017 },
+        { id: 19, rank: 19, title: "Lovely", artist: "Billie Eilish & Khalid", youtubeVideoId: "V1Pl8CzNzCw", genre: "Pop", mood: "Sad", year: 2018 },
+        { id: 20, rank: 20, title: "Despacito", artist: "Luis Fonsi ft. Daddy Yankee", youtubeVideoId: "kJQP7kiw5Fk", genre: "Pop", mood: "Party", year: 2017 },
+        { id: 21, rank: 21, title: "Shallow", artist: "Lady Gaga & Bradley Cooper", youtubeVideoId: "bo_efYhYU2A", genre: "Pop", mood: "Romantic", year: 2018 },
+        { id: 22, rank: 22, title: "Lucid Dreams", artist: "Juice WRLD", youtubeVideoId: "mzB1VGEGcSU", genre: "Hip-Hop", mood: "Sad", year: 2018 },
+        { id: 23, rank: 23, title: "Without Me", artist: "Halsey", youtubeVideoId: "ZAfAud_M_mg", genre: "Pop", mood: "Sad", year: 2018 },
+        { id: 24, rank: 24, title: "Stressed Out", artist: "Twenty One Pilots", youtubeVideoId: "pXRviuL6vMY", genre: "Rock", mood: "Chill", year: 2015 },
+        { id: 25, rank: 25, title: "Photograph", artist: "Ed Sheeran", youtubeVideoId: "nSDgHBxUbVQ", genre: "Pop", mood: "Romantic", year: 2014 },
+        { id: 26, rank: 26, title: "Stay", artist: "The Kid LAROI & Justin Bieber", youtubeVideoId: "kTJczUoc26U", genre: "Pop", mood: "Happy", year: 2021 },
+        { id: 27, rank: 27, title: "Levitating", artist: "Dua Lipa", youtubeVideoId: "TUVcZfQe-Kw", genre: "Pop", mood: "Party", year: 2020 },
+        { id: 28, rank: 28, title: "Peaches", artist: "Justin Bieber ft. Daniel Caesar", youtubeVideoId: "tQ0yjYUFKAE", genre: "R&B", mood: "Chill", year: 2021 },
+        { id: 29, rank: 29, title: "Watermelon Sugar", artist: "Harry Styles", youtubeVideoId: "E07s5ZYygMg", genre: "Pop", mood: "Happy", year: 2020 },
+        { id: 30, rank: 30, title: "drivers license", artist: "Olivia Rodrigo", youtubeVideoId: "ZmDBbnmKpqQ", genre: "Pop", mood: "Sad", year: 2021 },
+        { id: 31, rank: 31, title: "Savage Love", artist: "Jawsh 685 & Jason Derulo", youtubeVideoId: "gUci-tsiU4I", genre: "Pop", mood: "Party", year: 2020 },
+        { id: 32, rank: 32, title: "Heat Waves", artist: "Glass Animals", youtubeVideoId: "mRD0-GxqHVo", genre: "Indie", mood: "Chill", year: 2020 },
+        { id: 33, rank: 33, title: "Mood", artist: "24kGoldn ft. iann dior", youtubeVideoId: "GrAchTdepsU", genre: "Hip-Hop", mood: "Party", year: 2020 },
+        { id: 34, rank: 34, title: "good 4 u", artist: "Olivia Rodrigo", youtubeVideoId: "gNi_6U5Pm_o", genre: "Pop", mood: "Party", year: 2021 },
+        { id: 35, rank: 35, title: "Circles", artist: "Post Malone", youtubeVideoId: "wXhTHyIgQ_U", genre: "Pop", mood: "Chill", year: 2019 },
+        { id: 36, rank: 36, title: "Someone Like You", artist: "Adele", youtubeVideoId: "hLQl3WQQoQ0", genre: "Pop", mood: "Sad", year: 2011 },
+        { id: 37, rank: 37, title: "Rolling in the Deep", artist: "Adele", youtubeVideoId: "rYEDA3JcQqw", genre: "Pop", mood: "Party", year: 2010 },
+        { id: 38, rank: 38, title: "Uptown Funk", artist: "Mark Ronson ft. Bruno Mars", youtubeVideoId: "OPf0YbXqDm0", genre: "Pop", mood: "Party", year: 2014 },
+        { id: 39, rank: 39, title: "See You Again", artist: "Wiz Khalifa ft. Charlie Puth", youtubeVideoId: "RgKAFK5djSk", genre: "Hip-Hop", mood: "Sad", year: 2015 },
+        { id: 40, rank: 40, title: "Thinking Out Loud", artist: "Ed Sheeran", youtubeVideoId: "lp-EO5I60KA", genre: "Pop", mood: "Romantic", year: 2014 },
+        { id: 41, rank: 41, title: "Counting Stars", artist: "OneRepublic", youtubeVideoId: "hT_nvWreIhg", genre: "Pop", mood: "Happy", year: 2013 },
+        { id: 42, rank: 42, title: "Lean On", artist: "Major Lazer & DJ Snake", youtubeVideoId: "YqeW9_5kURI", genre: "Electronic", mood: "Party", year: 2015 },
+        { id: 43, rank: 43, title: "Hello", artist: "Adele", youtubeVideoId: "YQHsXMglC9A", genre: "Pop", mood: "Sad", year: 2015 },
+        { id: 44, rank: 44, title: "Sorry", artist: "Justin Bieber", youtubeVideoId: "fRh_vgS2dFE", genre: "Pop", mood: "Party", year: 2015 },
+        { id: 45, rank: 45, title: "Love Yourself", artist: "Justin Bieber", youtubeVideoId: "oyEuk8j8imI", genre: "Pop", mood: "Chill", year: 2015 },
+        { id: 46, rank: 46, title: "Faded", artist: "Alan Walker", youtubeVideoId: "60ItHLz5WEA", genre: "Electronic", mood: "Sad", year: 2015 },
+        { id: 47, rank: 47, title: "Roar", artist: "Katy Perry", youtubeVideoId: "CevxZvSJLk8", genre: "Pop", mood: "Happy", year: 2013 },
+        { id: 48, rank: 48, title: "Shake It Off", artist: "Taylor Swift", youtubeVideoId: "nfWlot6h_JM", genre: "Pop", mood: "Happy", year: 2014 },
+        { id: 49, rank: 49, title: "All of Me", artist: "John Legend", youtubeVideoId: "450p7goxZqg", genre: "R&B", mood: "Romantic", year: 2013 },
+        { id: 50, rank: 50, title: "Attention", artist: "Charlie Puth", youtubeVideoId: "nfs8NYg7yQM", genre: "Pop", mood: "Party", year: 2017 },
+        { id: 51, rank: 51, title: "Say You Won't Let Go", artist: "James Arthur", youtubeVideoId: "0yW7w8F2TVA", genre: "Pop", mood: "Romantic", year: 2016 },
+        { id: 52, rank: 52, title: "Let Her Go", artist: "Passenger", youtubeVideoId: "RBumgq5yVrA", genre: "Indie", mood: "Sad", year: 2012 },
+        { id: 53, rank: 53, title: "Take Me to Church", artist: "Hozier", youtubeVideoId: "PVjiKRfKpPI", genre: "Indie", mood: "Sad", year: 2013 },
+        { id: 54, rank: 54, title: "Chandelier", artist: "Sia", youtubeVideoId: "2vjPBrBU-TM", genre: "Pop", mood: "Sad", year: 2014 },
+        { id: 55, rank: 55, title: "Cheap Thrills", artist: "Sia ft. Sean Paul", youtubeVideoId: "nYh-n-O5uj0", genre: "Pop", mood: "Party", year: 2016 },
+        { id: 56, rank: 56, title: "Girls Like You", artist: "Maroon 5 ft. Cardi B", youtubeVideoId: "aJOTlE1K90k", genre: "Pop", mood: "Romantic", year: 2018 },
+        { id: 57, rank: 57, title: "This Is Me", artist: "Keala Settle", youtubeVideoId: "CjxugyZCfuw", genre: "Pop", mood: "Happy", year: 2017 },
+        { id: 58, rank: 58, title: "Bohemian Rhapsody", artist: "Queen", youtubeVideoId: "fJ9rUzIMcZQ", genre: "Rock", mood: "Party", year: 1975 },
+        { id: 59, rank: 59, title: "We Don't Talk Anymore", artist: "Charlie Puth ft. Selena Gomez", youtubeVideoId: "3AtDnEC4zak", genre: "Pop", mood: "Sad", year: 2016 },
+        { id: 60, rank: 60, title: "Radioactive", artist: "Imagine Dragons", youtubeVideoId: "ktvTqknDobU", genre: "Rock", mood: "Party", year: 2012 },
+        { id: 61, rank: 61, title: "Sugar", artist: "Maroon 5", youtubeVideoId: "09R8_2nJtjg", genre: "Pop", mood: "Happy", year: 2015 },
+        { id: 62, rank: 62, title: "Treat You Better", artist: "Shawn Mendes", youtubeVideoId: "lY2yjAdbvdQ", genre: "Pop", mood: "Romantic", year: 2016 },
+        { id: 63, rank: 63, title: "Stitches", artist: "Shawn Mendes", youtubeVideoId: "VbfpW0pbvaU", genre: "Pop", mood: "Sad", year: 2015 },
+        { id: 64, rank: 64, title: "Something Just Like This", artist: "The Chainsmokers & Coldplay", youtubeVideoId: "FM7MFYoylVs", genre: "Electronic", mood: "Romantic", year: 2017 },
+        { id: 65, rank: 65, title: "Dark Horse", artist: "Katy Perry ft. Juicy J", youtubeVideoId: "0KSOMA3QBU0", genre: "Pop", mood: "Party", year: 2014 },
+        { id: 66, rank: 66, title: "Can't Stop the Feeling!", artist: "Justin Timberlake", youtubeVideoId: "ru0K8uYEZWw", genre: "Pop", mood: "Happy", year: 2016 },
+        { id: 67, rank: 67, title: "Waka Waka", artist: "Shakira", youtubeVideoId: "pRpeEdMmmQ0", genre: "Pop", mood: "Party", year: 2010 },
+        { id: 68, rank: 68, title: "Titanium", artist: "David Guetta ft. Sia", youtubeVideoId: "JRfuAukYTKg", genre: "Electronic", mood: "Happy", year: 2011 },
+        { id: 69, rank: 69, title: "Wake Me Up", artist: "Avicii", youtubeVideoId: "IcrbM1l_BoI", genre: "Electronic", mood: "Happy", year: 2013 },
+        { id: 70, rank: 70, title: "Demons", artist: "Imagine Dragons", youtubeVideoId: "mWRsgZuwf_8", genre: "Rock", mood: "Sad", year: 2012 },
+        { id: 71, rank: 71, title: "Paradise", artist: "Coldplay", youtubeVideoId: "1G4isv_Fylg", genre: "Rock", mood: "Happy", year: 2011 },
+        { id: 72, rank: 72, title: "The Scientist", artist: "Coldplay", youtubeVideoId: "RB-RcX5DS5A", genre: "Rock", mood: "Sad", year: 2002 },
+        { id: 73, rank: 73, title: "Fix You", artist: "Coldplay", youtubeVideoId: "k4V3Mo61fJM", genre: "Rock", mood: "Sad", year: 2005 },
+        { id: 74, rank: 74, title: "Viva La Vida", artist: "Coldplay", youtubeVideoId: "dvgZkm1xWPE", genre: "Rock", mood: "Happy", year: 2008 },
+        { id: 75, rank: 75, title: "Just The Way You Are", artist: "Bruno Mars", youtubeVideoId: "LjhCEhWiKXk", genre: "Pop", mood: "Romantic", year: 2010 },
+        { id: 76, rank: 76, title: "Grenade", artist: "Bruno Mars", youtubeVideoId: "SR6iYWJxHqs", genre: "Pop", mood: "Sad", year: 2010 },
+        { id: 77, rank: 77, title: "Locked Out of Heaven", artist: "Bruno Mars", youtubeVideoId: "e-fA-gBCkj0", genre: "Pop", mood: "Party", year: 2012 },
+        { id: 78, rank: 78, title: "That's What I Like", artist: "Bruno Mars", youtubeVideoId: "PMivT7MJ41M", genre: "R&B", mood: "Party", year: 2017 },
+        { id: 79, rank: 79, title: "24K Magic", artist: "Bruno Mars", youtubeVideoId: "UqyT8IEBkvY", genre: "R&B", mood: "Party", year: 2016 },
+        { id: 80, rank: 80, title: "Don't Start Now", artist: "Dua Lipa", youtubeVideoId: "oygrmJFKYZY", genre: "Pop", mood: "Party", year: 2019 },
+        { id: 81, rank: 81, title: "New Rules", artist: "Dua Lipa", youtubeVideoId: "k2qgadSvNyU", genre: "Pop", mood: "Party", year: 2017 },
+        { id: 82, rank: 82, title: "IDGAF", artist: "Dua Lipa", youtubeVideoId: "Mgfe5tIwOj0", genre: "Pop", mood: "Party", year: 2018 },
+        { id: 83, rank: 83, title: "Royals", artist: "Lorde", youtubeVideoId: "nlcIKh6sBtc", genre: "Indie", mood: "Chill", year: 2013 },
+        { id: 84, rank: 84, title: "Heathens", artist: "Twenty One Pilots", youtubeVideoId: "UprcpdwuwCg", genre: "Rock", mood: "Chill", year: 2016 },
+        { id: 85, rank: 85, title: "Ride", artist: "Twenty One Pilots", youtubeVideoId: "Pw-0pbY9JeU", genre: "Rock", mood: "Chill", year: 2015 },
+        { id: 86, rank: 86, title: "Memories", artist: "Maroon 5", youtubeVideoId: "SlPhMPnQ58k", genre: "Pop", mood: "Sad", year: 2019 },
+        { id: 87, rank: 87, title: "Maps", artist: "Maroon 5", youtubeVideoId: "tlYcUqEPN58", genre: "Pop", mood: "Romantic", year: 2014 },
+        { id: 88, rank: 88, title: "Payphone", artist: "Maroon 5 ft. Wiz Khalifa", youtubeVideoId: "KRaWnd3LJfs", genre: "Pop", mood: "Sad", year: 2012 },
+        { id: 89, rank: 89, title: "Animals", artist: "Maroon 5", youtubeVideoId: "qpgTC9MDx1o", genre: "Pop", mood: "Party", year: 2014 },
+        { id: 90, rank: 90, title: "Moves Like Jagger", artist: "Maroon 5 ft. Christina Aguilera", youtubeVideoId: "iEPTlhBmwRg", genre: "Pop", mood: "Party", year: 2011 },
+        { id: 91, rank: 91, title: "In My Feelings", artist: "Drake", youtubeVideoId: "DRS_PpOrUZ4", genre: "Hip-Hop", mood: "Party", year: 2018 },
+        { id: 92, rank: 92, title: "God's Plan", artist: "Drake", youtubeVideoId: "xpVfcZ0ZcFM", genre: "Hip-Hop", mood: "Chill", year: 2018 },
+        { id: 93, rank: 93, title: "One Dance", artist: "Drake ft. Wizkid & Kyla", youtubeVideoId: "iAbnEUA0wpA", genre: "Hip-Hop", mood: "Party", year: 2016 },
+        { id: 94, rank: 94, title: "Hotline Bling", artist: "Drake", youtubeVideoId: "uxpDa-c-4Mc", genre: "Hip-Hop", mood: "Chill", year: 2015 },
+        { id: 95, rank: 95, title: "Work", artist: "Rihanna ft. Drake", youtubeVideoId: "HL1UzIK-flA", genre: "Pop", mood: "Party", year: 2016 },
+        { id: 96, rank: 96, title: "Needed Me", artist: "Rihanna", youtubeVideoId: "BoU-fvg8Gws", genre: "R&B", mood: "Party", year: 2016 },
+        { id: 97, rank: 97, title: "We Found Love", artist: "Rihanna ft. Calvin Harris", youtubeVideoId: "tg00YEETFzg", genre: "Electronic", mood: "Party", year: 2011 },
+        { id: 98, rank: 98, title: "Umbrella", artist: "Rihanna ft. Jay-Z", youtubeVideoId: "CvBfHwUxHIk", genre: "Pop", mood: "Party", year: 2007 },
+        { id: 99, rank: 99, title: "Diamonds", artist: "Rihanna", youtubeVideoId: "lWA2pjMjpBs", genre: "Pop", mood: "Happy", year: 2012 },
+        { id: 100, rank: 100, title: "Stay", artist: "Rihanna ft. Mikky Ekko", youtubeVideoId: "JF8BRvqGCNs", genre: "Pop", mood: "Sad", year: 2013 }
+      ],
+      usa: [
+        { id: 101, rank: 1, title: "Blinding Lights", artist: "The Weeknd", youtubeVideoId: "4NRXx6U8ABQ", genre: "Pop", mood: "Party", year: 2020 },
+        { id: 102, rank: 2, title: "Shape of You", artist: "Ed Sheeran", youtubeVideoId: "JGwWNGJdvx8", genre: "Pop", mood: "Happy", year: 2017 },
+        { id: 103, rank: 3, title: "Uptown Funk", artist: "Mark Ronson ft. Bruno Mars", youtubeVideoId: "OPf0YbXqDm0", genre: "Pop", mood: "Party", year: 2014 },
+        // Add more USA-specific songs...
+      ],
+      uk: [
+        { id: 201, rank: 1, title: "Someone You Loved", artist: "Lewis Capaldi", youtubeVideoId: "zABLecsR5UE", genre: "Pop", mood: "Sad", year: 2019 },
+        { id: 202, rank: 2, title: "7 Years", artist: "Lukas Graham", youtubeVideoId: "LHCob76kigA", genre: "Pop", mood: "Chill", year: 2015 },
+        { id: 203, rank: 3, title: "I Wanna Be Yours", artist: "Arctic Monkeys", youtubeVideoId: "nyuo9-OjNNg", genre: "Indie", mood: "Romantic", year: 2013 },
+        // Add more UK-specific songs...
+      ]
+    };
+
+    // ===== YOUTUBE IFRAME API =====
+    function loadYouTubeAPI() {
+      const tag = document.createElement('script');
+      tag.src = "https://www.youtube.com/iframe_api";
+      const firstScriptTag = document.getElementsByTagName('script')[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+    }
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('ytPlayer', {
+        height: '0',
+        width: '0',
+        videoId: '',
+        playerVars: {
+          'autoplay': 1,
+          'controls': 0,
+          'rel': 0,
+          'showinfo': 0,
+          'modestbranding': 1,
+          'playsinline': 1
+        },
+        events: {
+          'onReady': onPlayerReady,
+          'onStateChange': onPlayerStateChange,
+          'onError': onPlayerError
+        }
+      });
+    }
+
+    function onPlayerReady(event) {
+      console.log('YouTube Player Ready!');
+      setVolume(80);
+    }
+
+    function onPlayerStateChange(event) {
+      isPlaying = event.data === YT.PlayerState.PLAYING;
+      document.getElementById('playPauseBtn').textContent = isPlaying ? '⏸️' : '▶️';
+      
+      if (event.data === YT.PlayerState.ENDED) {
+        nextSong();
+      }
+      
+      if (isPlaying) {
+        updateProgress();
+      }
+    }
+
+    function onPlayerError(event) {
+      console.error('Player error:', event.data);
+      // Try next song on error
+      setTimeout(() => nextSong(), 1000);
+    }
+
+    // ===== PLAYER FUNCTIONS =====
+    function playSong(song) {
+      if (!song) return;
+      
+      currentSong = song;
+      
+      // Update queue position
+      const queueIndex = queue.findIndex(s => s.id === song.id);
+      if (queueIndex !== -1) {
+        currentIndex = queueIndex;
+      }
+      
+      // Update UI
+      document.getElementById('playerBar').classList.remove('hidden');
+      document.getElementById('playerThumb').style.backgroundImage = `url(https://img.youtube.com/vi/${song.youtubeVideoId}/hqdefault.jpg)`;
+      document.getElementById('playerTitle').textContent = song.title;
+      document.getElementById('playerArtist').textContent = song.artist;
+      
+      // Update favorite button
+      const isFav = favorites.some(f => f.id === song.id);
+      document.getElementById('playerFavBtn').textContent = isFav ? '❤️' : '🤍';
+      
+      // Play video
+      if (player && player.loadVideoById) {
+        player.loadVideoById(song.youtubeVideoId);
+      }
+      
+      updateQueueUI();
+    }
+
+    function togglePlayPause() {
+      if (!player) return;
+      
+      if (isPlaying) {
+        player.pauseVideo();
+      } else {
+        player.playVideo();
+      }
+    }
+
+    function nextSong() {
+      if (queue.length === 0) return;
+      currentIndex = (currentIndex + 1) % queue.length;
+      playSong(queue[currentIndex]);
+    }
+
+    function prevSong() {
+      if (queue.length === 0) return;
+      currentIndex = (currentIndex - 1 + queue.length) % queue.length;
+      playSong(queue[currentIndex]);
+    }
+
+    function setVolume(value) {
+      if (player && player.setVolume) {
+        player.setVolume(value);
+      }
+    }
+
+    function updateProgress() {
+      if (!player || !player.getDuration) return;
+      
+      const duration = player.getDuration();
+      const currentTime = player.getCurrentTime();
+      
+      if (duration > 0) {
+        const progress = (currentTime / duration) * 100;
+        document.getElementById('progressBar').style.width = `${progress}%`;
+        document.getElementById('currentTime').textContent = formatTime(currentTime);
+        document.getElementById('duration').textContent = formatTime(duration);
+      }
+      
+      if (isPlaying) {
+        requestAnimationFrame(updateProgress);
+      }
+    }
+
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function seekTo(event) {
+      if (!player || !player.getDuration) return;
+      
+      const bar = event.currentTarget;
+      const rect = bar.getBoundingClientRect();
+      const percent = (event.clientX - rect.left) / rect.width;
+      const duration = player.getDuration();
+      
+      player.seekTo(duration * percent);
+    }
+
+    function playAllSongs() {
+      queue = [...allSongs];
+      currentIndex = 0;
+      if (queue.length > 0) {
+        playSong(queue[0]);
+      }
+    }
+
+    // ===== RENDERING FUNCTIONS =====
+    function renderSongCard(song, showRank = true) {
+      const isFav = favorites.some(f => f.id === song.id);
+      const thumb = `https://img.youtube.com/vi/${song.youtubeVideoId}/hqdefault.jpg`;
+      
+      return `
+        <div class="song-card glass rounded-3xl overflow-hidden">
+          <div class="relative cursor-pointer" onclick="playSongById(${song.id})">
+            <img src="${thumb}" alt="${song.title}" class="w-full h-48 object-cover" onerror="this.src='https://via.placeholder.com/480x360/1E6BFF/FFFFFF?text=🎵'">
+            ${showRank ? `<div class="absolute top-3 left-3 rank-badge text-white text-sm font-bold px-3 py-1 rounded-full">#${song.rank}</div>` : ''}
+            <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
+              <div class="w-16 h-16 bg-primary/90 rounded-full flex items-center justify-center text-3xl neon-glow">▶️</div>
+            </div>
+          </div>
+          <div class="p-5">
+            <h4 class="font-semibold text-lg leading-tight truncate">${song.title}</h4>
+            <p class="text-mutedWhite text-sm truncate mb-3">${song.artist}</p>
+            <div class="flex gap-2 mb-4">
+              <span class="text-xs bg-primary/30 px-2 py-1 rounded-full">${song.genre}</span>
+              <span class="text-xs bg-neonBlue/30 px-2 py-1 rounded-full">${song.mood}</span>
+              <span class="text-xs bg-softBlack px-2 py-1 rounded-full">${song.year}</span>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="playSongById(${song.id})" class="flex-1 btn-primary py-2.5 rounded-xl text-sm font-medium">▶️ Play</button>
+              <button onclick="toggleFavorite(${song.id}); event.stopPropagation();" class="px-4 py-2.5 glass rounded-xl hover:scale-110 transition-transform ${isFav ? 'text-red-500' : 'text-white'}">
+                ${isFav ? '❤️' : '🤍'}
+              </button>
+              <button onclick="addToQueue(${song.id}); event.stopPropagation();" class="px-4 py-2.5 glass rounded-xl hover:scale-110 transition-transform" title="Add to Queue">
+                ➕
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTop10() {
+      const container = document.getElementById('top10Grid');
+      container.innerHTML = allSongs.slice(0, 10).map(song => `
+        <div class="song-card glass rounded-3xl overflow-hidden cursor-pointer" onclick="playSongById(${song.id})">
+          <div class="relative">
+            <img src="https://img.youtube.com/vi/${song.youtubeVideoId}/hqdefault.jpg" alt="${song.title}" class="w-full h-40 object-cover">
+            <div class="absolute top-3 left-3 rank-badge text-white text-2xl font-bold px-4 py-2 rounded-2xl neon-glow">#${song.rank}</div>
+            <div class="absolute inset-0 bg-black/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
+              <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-2xl">▶️</div>
+            </div>
+          </div>
+          <div class="p-4">
+            <h4 class="font-semibold truncate">${song.title}</h4>
+            <p class="text-mutedWhite text-sm truncate">${song.artist}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTop100(songs = allSongs) {
+      const container = document.getElementById('top100Grid');
+      container.innerHTML = songs.map(song => renderSongCard(song)).join('');
+    }
+
+    function renderFavorites() {
+      const container = document.getElementById('favoritesGrid');
+      const noFavMsg = document.getElementById('noFavorites');
+      
+      if (favorites.length === 0) {
+        container.innerHTML = '';
+        noFavMsg.classList.remove('hidden');
+      } else {
+        noFavMsg.classList.add('hidden');
+        container.innerHTML = favorites.map(song => renderSongCard(song, false)).join('');
+      }
+    }
+
+    function renderSearchResults(results) {
+      const container = document.getElementById('searchGrid');
+      if (results.length === 0) {
+        container.innerHTML = '<p class="text-center text-mutedWhite py-12 col-span-full">No results found. Try a different search term.</p>';
+      } else {
+        container.innerHTML = results.map(song => renderSongCard(song, false)).join('');
+      }
+    }
+
+    function updateQueueUI() {
+      const container = document.getElementById('queueList');
+      container.innerHTML = queue.map((song, index) => `
+        <div class="flex items-center gap-3 p-3 rounded-xl ${index === currentIndex ? 'bg-primary/30 neon-glow' : 'glass hover:bg-primary/20'} cursor-pointer transition-all" onclick="playQueueIndex(${index})">
+          <img src="https://img.youtube.com/vi/${song.youtubeVideoId}/hqdefault.jpg" class="w-12 h-12 rounded-lg object-cover">
+          <div class="flex-1 min-w-0">
+            <div class="font-medium truncate text-sm">${song.title}</div>
+            <div class="text-mutedWhite text-xs truncate">${song.artist}</div>
+          </div>
+          ${index === currentIndex ? '<span class="text-neonBlue">▶️</span>' : ''}
+        </div>
+      `).join('');
+    }
+
+    // ===== PAGE NAVIGATION =====
+    function showPage(pageName) {
+      document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`page-${pageName}`).classList.remove('hidden');
+      
+      if (pageName === 'top100') renderTop100();
+      if (pageName === 'favorites') renderFavorites();
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===== ACTIONS =====
+    function playSongById(id) {
+      const song = allSongs.find(s => s.id === id) || favorites.find(s => s.id === id);
+      if (song) {
+        // Add current song to queue if not already there
+        if (!queue.some(s => s.id === song.id)) {
+          queue = [song, ...queue.filter(s => s.id !== song.id)];
+          currentIndex = 0;
+        } else {
+          currentIndex = queue.findIndex(s => s.id === song.id);
+        }
+        playSong(song);
+      }
+    }
+
+    function addToQueue(id) {
+      const song = allSongs.find(s => s.id === id);
+      if (song && !queue.some(s => s.id === song.id)) {
+        queue.push(song);
+        updateQueueUI();
+        showToast(`Added "${song.title}" to queue`);
+      }
+    }
+
+    function playQueueIndex(index) {
+      currentIndex = index;
+      playSong(queue[index]);
+    }
+
+    function toggleFavorite(id) {
+      const song = allSongs.find(s => s.id === id) || favorites.find(s => s.id === id);
+      if (!song) return;
+      
+      const index = favorites.findIndex(f => f.id === id);
+      if (index > -1) {
+        favorites.splice(index, 1);
+        showToast(`Removed "${song.title}" from favorites`);
+      } else {
+        favorites.push(song);
+        showToast(`Added "${song.title}" to favorites`);
+      }
+      
+      localStorage.setItem('anfanFavorites', JSON.stringify(favorites));
+      
+      // Update current player favorite button if same song
+      if (currentSong && currentSong.id === id) {
+        const isFav = favorites.some(f => f.id === id);
+        document.getElementById('playerFavBtn').textContent = isFav ? '❤️' : '🤍';
+      }
+      
+      // Re-render current view
+      renderTop100(displayedSongs.length > 0 ? displayedSongs : allSongs);
+      renderTop10();
+    }
+
+    function toggleCurrentFavorite() {
+      if (currentSong) {
+        toggleFavorite(currentSong.id);
+      }
+    }
+
+    function setCountry(country) {
+      currentCountry = country;
+      allSongs = songsDatabase[country] || songsDatabase.global;
+      
+      // Update country buttons
+      document.querySelectorAll('.country-btn').forEach(btn => btn.classList.remove('bg-primary'));
+      document.getElementById(`btn-${country}`).classList.add('bg-primary');
+      
+      // Re-render
+      renderTop10();
+      renderTop100();
+      
+      // Reset queue with new songs
+      queue = [...allSongs];
+    }
+
+    function toggleQueue() {
+      const panel = document.getElementById('queuePanel');
+      panel.classList.toggle('translate-x-full');
+    }
+
+    // ===== FILTERS & SORTING =====
+    function filterByGenre(genre) {
+      if (genre === 'all') {
+        displayedSongs = [...allSongs];
+      } else {
+        displayedSongs = allSongs.filter(s => s.genre === genre);
+      }
+      renderTop100(displayedSongs);
+      showPage('top100');
+    }
+
+    function filterByMood() {
+      const mood = document.getElementById('moodFilter').value;
+      if (mood === 'all') {
+        displayedSongs = [...allSongs];
+      } else {
+        displayedSongs = allSongs.filter(s => s.mood === mood);
+      }
+      renderTop100(displayedSongs);
+    }
+
+    function sortSongs() {
+      const sortBy = document.getElementById('sortSelect').value;
+      let sorted = [...(displayedSongs.length > 0 ? displayedSongs : allSongs)];
+      
+      switch(sortBy) {
+        case 'title':
+          sorted.sort((a, b) => a.title.localeCompare(b.title));
+          break;
+        case 'artist':
+          sorted.sort((a, b) => a.artist.localeCompare(b.artist));
+          break;
+        case 'year':
+          sorted.sort((a, b) => b.year - a.year);
+          break;
+        default:
+          sorted.sort((a, b) => a.rank - b.rank);
+      }
+      
+      displayedSongs = sorted;
+      renderTop100(sorted);
+    }
+
+    // ===== YOUTUBE DATA API v3 SEARCH =====
+    async function searchYouTube() {
+      const query = document.getElementById('searchInput').value.trim();
+      if (!query) return;
+      
+      showPage('search');
+      document.getElementById('searchQuery').textContent = `Searching for: "${query}"`;
+      document.getElementById('searchLoading').classList.remove('hidden');
+      document.getElementById('searchGrid').innerHTML = '';
+      
+      try {
+        const response = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=20&q=${encodeURIComponent(query + ' official music video')}&type=video&videoCategoryId=10&key=${YOUTUBE_API_KEY}`);
+        const data = await response.json();
+        
+        document.getElementById('searchLoading').classList.add('hidden');
+        
+        if (data.items && data.items.length > 0) {
+          const results = data.items.map((item, index) => ({
+            id: 1000 + index,
+            rank: index + 1,
+            title: item.snippet.title.replace(/\(Official.*?\)/gi, '').replace(/\[Official.*?\]/gi, '').trim(),
+            artist: item.snippet.channelTitle.replace(' - Topic', '').replace('VEVO', ''),
+            youtubeVideoId: item.id.videoId,
+            genre: 'Search Result',
+            mood: 'Mixed',
+            year: new Date(item.snippet.publishedAt).getFullYear()
+          }));
+          
+          renderSearchResults(results);
+        } else {
+          renderSearchResults([]);
+        }
+      } catch (error) {
+        console.error('Search error:', error);
+        document.getElementById('searchLoading').classList.add('hidden');
+        document.getElementById('searchGrid').innerHTML = '<p class="text-center text-red-400 py-12 col-span-full">Search failed. Please try again.</p>';
+      }
+    }
+
+    // ===== LYRICS MODAL =====
+    function showLyrics(songId) {
+      const song = allSongs.find(s => s.id === songId);
+      if (song) {
+        document.getElementById('lyricsTitle').textContent = `${song.title} - ${song.artist}`;
+      }
+      document.getElementById('lyricsModal').classList.remove('hidden');
+    }
+
+    function closeLyrics() {
+      document.getElementById('lyricsModal').classList.add('hidden');
+    }
+
+    // ===== TOAST NOTIFICATION =====
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 bg-primary px-6 py-3 rounded-full text-white font-medium z-50 animate-fadeInUp';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2000);
+    }
+
+    // ===== KEYBOARD SHORTCUTS =====
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      
+      switch(e.code) {
+        case 'Space':
+          e.preventDefault();
+          togglePlayPause();
+          break;
+        case 'ArrowRight':
+          nextSong();
+          break;
+        case 'ArrowLeft':
+          prevSong();
+          break;
+        case 'KeyF':
+          toggleCurrentFavorite();
+          break;
+      }
+    });
+
+    // Search on Enter
+    document.getElementById('searchInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        searchYouTube();
+      }
+    });
+
+    // ===== INITIALIZATION =====
+    window.onload = function() {
+      // Load YouTube IFrame API
+      loadYouTubeAPI();
+      
+      // Initialize songs
+      allSongs = songsDatabase.global;
+      queue = [...allSongs];
+      
+      // Render initial content
+      renderTop10();
+      renderTop100();
+      
+      // Show home page
+      showPage('home');
+    };
+
+    // Make YouTube callback global
+    window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+  </script>
+
+</body>
+</html>
